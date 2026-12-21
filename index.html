@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chabiwala — Find a Key Maker Near You</title>
+  <meta name="description" content="Find verified local key makers in Rohtak (124001) — Model Town, Delhi Road, Railway Road, Medical Mor. Call or WhatsApp directly." />
+  <style>
+    :root {
+      --navy: #0B1B3B;
+      --navy-dark: #071229;
+      --navy-card: #12264F;
+      --yellow: #F5B400;
+      --yellow-hover: #E0A300;
+      --white: #FFFFFF;
+      --muted: #CBD5E1;
+      --text-dark: #0F172A;
+      --bg-light: #F8FAFC;
+      --border: #E2E8F0;
+      --green: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--navy);
+      color: var(--yellow);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .brand-text strong { display: block; font-size: 18px; line-height: 1.1; }
+    .brand-text span { font-size: 10px; letter-spacing: 0.6px; color: #64748B; font-weight: 600; }
+
+    nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--navy); }
+    .btn-signin {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: var(--white);
+      padding: 56px 20px 64px;
+    }
+    .hero-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 180, 0, 0.14);
+      color: var(--yellow);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero p.subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    /* Search Box */
+    .search-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      gap: 8px;
+      max-width: 540px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 14px;
+      font-size: 15px;
+      border-radius: 8px;
+      color: var(--text-dark);
+    }
+    .search-box button {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .search-box button:hover { background: var(--yellow-hover); }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .chip:hover, .chip.active {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      border-color: var(--yellow);
+      font-weight: 600;
+    }
+
+    /* Hero Right Card */
+    .map-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-radius: 12px;
+      padding: 28px 20px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .live-pill {
+      background: var(--white);
+      color: var(--navy);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .live-pill .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .live-pill h3 { font-size: 18px; margin-bottom: 4px; }
+    .live-pill p { font-size: 13px; color: #475569; margin-bottom: 8px; }
+    .live-pill a {
+      font-size: 13px;
+      color: #D97706;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    .section-title {
+      font-size: 28px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: #475569;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .service-card .icon { font-size: 26px; margin-bottom: 10px; }
+    .service-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .service-card p { font-size: 13px; color: #475569; }
+
+    /* Directory Cards */
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .maker-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .maker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .maker-name { font-size: 18px; color: var(--navy); font-weight: 700; }
+    .verified-badge {
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .maker-meta { font-size: 13px; color: #475569; margin-bottom: 10px; }
+    .maker-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .maker-tag {
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .maker-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-action {
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .btn-call { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .btn-wa { background: #16A34A; color: var(--white); border-color: #16A34A; }
+    .btn-map { background: var(--white); color: var(--navy); }
+
+    /* Partner Banner */
+    .partner-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .partner-box h2 { font-size: 26px; margin-bottom: 10px; }
+    .partner-box p { color: var(--muted); font-size: 14px; }
+    .partner-form { display: grid; gap: 10px; }
+    .partner-form input, .partner-form select {
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+    }
+    .partner-form button {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: var(--muted);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Floating Chabi Sahayak Button */
+    .fab-helper {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--yellow);
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .partner-box { grid-template-columns: 1fr; }
+      .search-box { flex-direction: column; }
+      .maker-actions { grid-template-columns: 1fr 1fr; }
+      .maker-actions .btn-map { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">🔑</div>
+        <div class="brand-text">
+          <strong>Chabiwala</strong>
+          <span>FIND A KEY MAKER NEAR YOU</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#directory">Find a key maker</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#join">For key makers</a>
+        <a href="#join" class="btn-signin">Join Free</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="max-width:100%; padding-left:20px; padding-right:20px;">
+    <div class="hero-grid">
+      <div>
+        <div class="badge-area">● ROHTAK LAUNCH AREA · 124001</div>
+        <h1>Find a trusted key maker before the lockout gets worse.</h1>
+        <p class="subtitle">
+          Search verified local professionals by area, landmark, or PIN. No GPS permission needed — just tell us where you need help.
+        </p>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search Model Town, Delhi Road, or 124001" oninput="filterMakers()" />
+          <button onclick="filterMakers()">Search nearby →</button>
+        </div>
+
+        <div class="chips">
+          <span>Popular in Rohtak:</span>
+          <span class="chip active" onclick="setArea('', this)">All</span>
+          <span class="chip" onclick="setArea('Model Town', this)">Model Town</span>
+          <span class="chip" onclick="setArea('Delhi Road', this)">Delhi Road</span>
+          <span class="chip" onclick="setArea('Railway Road', this)">Railway Road</span>
+          <span class="chip" onclick="setArea('Medical Mor', this)">Medical Mor</span>
+          <span class="chip" onclick="setArea('124001', this)">124001</span>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <div class="map-grid-bg">
+          <div class="live-pill">
+            <div class="tag">● LIVE DIRECTORY</div>
+            <h3 id="countText">3 verified key makers on duty</h3>
+            <p>Across Model Town, Delhi Road &amp; Railway Road</p>
+            <a href="https://www.google.com/maps/search/key+maker+Rohtak+124001" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="how-it-works">
+    <h2 class="section-title">Services we cover</h2>
+    <p class="section-sub">Fast, transparent help for homes, offices, and vehicles in Rohtak.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">🗝️</div>
+        <h3>Key Duplication</h3>
+        <p>Spare keys for house doors, cupboards, padlocks, and shutter locks.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🏠</div>
+        <h3>Home &amp; Office Locks</h3>
+        <p>Lockout assistance, jammed lock repair, and new lock fitting.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🚗</div>
+        <h3>Car &amp; Bike Keys</h3>
+        <p>Two-wheeler keys, car remote shells, and lost vehicle key help.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🚨</div>
+        <h3>Emergency Locksmith</h3>
+        <p>Direct Call or WhatsApp to reach nearby available professionals fast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directory -->
+  <section id="directory">
+    <h2 class="section-title">Verified Key Makers in Rohtak</h2>
+    <p class="section-sub">Replace these sample listings with real verified Rohtak shops as you onboard them.</p>
+    <div class="directory-grid" id="makersContainer"></div>
+  </section>
+
+  <!-- Partner Registration -->
+  <section id="join">
+    <div class="partner-box">
+      <div>
+        <h2>Are you a key maker in Rohtak?</h2>
+        <p>List your shop on Chabiwala for free. Customers call or WhatsApp you directly — no commissions. Every listing is manually verified before going live.</p>
+      </div>
+      <form class="partner-form" onsubmit="submitShop(event)">
+        <input type="text" id="shopName" placeholder="Shop / Your Name" required />
+        <input type="tel" id="shopPhone" placeholder="Mobile / WhatsApp Number" required />
+        <select id="shopArea" required>
+          <option value="">Select Area in Rohtak</option>
+          <option>Model Town</option>
+          <option>Delhi Road</option>
+          <option>Railway Road</option>
+          <option>Medical Mor</option>
+          <option>Other (124001)</option>
+        </select>
+        <button type="submit">Request Free Verification →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Chabiwala — Find a Key Maker Near You · Rohtak, Haryana (124001)</p>
+  </footer>
+
+  <!-- Floating WhatsApp Helper -->
+  <a class="fab-helper" href="https://wa.me/919999999999?text=Hi%20Chabiwala%2C%20I%20need%20help%20finding%20a%20key%20maker%20in%20Rohtak" target="_blank" rel="noopener">
+    💬 Ask Chabi Sahayak
+  </a>
+
+  <script>
+    // Sample Rohtak listings — edit phone numbers & shop details anytime
+    const keyMakers = [
+      {
+        name: "Sharma Key & Lock Works",
+        area: "Model Town",
+        pin: "124001",
+        hours: "9:00 AM – 9:30 PM",
+        services: ["House Keys", "Car & Bike Keys", "Emergency Visit"],
+        phone: "919999999901",
+        mapQuery: "Model Town Rohtak 124001 key maker"
+      },
+      {
+        name: "Delhi Road Locksmith Center",
+        area: "Delhi Road",
+        pin: "124001",
+        hours: "8:30 AM – 10:00 PM",
+        services: ["Duplicate Keys", "Shutter Locks", "Lock Repair"],
+        phone: "919999999902",
+        mapQuery: "Delhi Road Rohtak 124001 key maker"
+      },
+      {
+        name: "Railway Road Chabi Point",
+        area: "Railway Road",
+        pin: "124001",
+        hours: "9:00 AM – 8:30 PM",
+        services: ["Bike Keys", "Cupboard Keys", "Door Locks"],
+        phone: "919999999903",
+        mapQuery: "Railway Road Rohtak 124001 key maker"
+      }
+    ];
+
+    function renderMakers(list) {
+      const container = document.getElementById("makersContainer");
+      const countText = document.getElementById("countText");
+      countText.textContent = `${list.length} verified key maker${list.length === 1 ? "" : "s"} found`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="color:#475569;">No key makers matched that area. Try <strong>Model Town</strong>, <strong>Delhi Road</strong>, or <strong>124001</strong>.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(m => `
+        <div class="maker-card">
+          <div>
+            <div class="maker-top">
+              <div class="maker-name">${m.name}</div>
+              <span class="verified-badge">✔ Verified</span>
+            </div>
+            <div class="maker-meta">📍 ${m.area}, Rohtak (${m.pin}) · 🕒 ${m.hours}</div>
+            <div class="maker-tags">
+              ${m.services.map(s => `<span class="maker-tag">${s}</span>`).join("")}
+            </div>
+          </div>
+          <div class="maker-actions">
+            <a class="btn-action btn-call" href="tel:+${m.phone}">📞 Call</a>
+            <a class="btn-action btn-wa" href="https://wa.me/${m.phone}?text=Hi%20I%20found%20you%20on%20Chabiwala.%20I%20need%20a%20key%20maker%20in%20${encodeURIComponent(m.area)}." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn-action btn-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.mapQuery)}" target="_blank" rel="noopener">Maps ↗</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterMakers() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = keyMakers.filter(m =>
+        m.name.toLowerCase().includes(q) ||
+        m.area.toLowerCase().includes(q) ||
+        m.pin.includes(q) ||
+        m.services.some(s => s.toLowerCase().includes(q))
+      );
+      renderMakers(filtered);
+    }
+
+    function setArea(area, el) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("searchInput").value = area;
+      filterMakers();
+    }
+
+    function submitShop(e) {
+      e.preventDefault();
+      const name = document.getElementById("shopName").value;
+      const phone = document.getElementById("shopPhone").value;
+      const area = document.getElementById("shopArea").value;
+      const msg = `New Chabiwala Shop Registration:\nName: ${name}\nPhone: ${phone}\nArea: ${area}, Rohtak`;
+      // Replace 919999999999 with YOUR WhatsApp number so requests come straight to you
+      window.open(`https://wa.me/919999999999?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderMakers(keyMakers);
+  </script>
+</body>
+</html>
